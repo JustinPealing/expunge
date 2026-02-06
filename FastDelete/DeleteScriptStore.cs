@@ -1,14 +1,7 @@
 namespace FastDelete;
 
-public sealed class DeleteScriptStore : IDeleteScriptStore
+public sealed class DeleteScriptStore(string basePath) : IDeleteScriptStore
 {
-    private readonly string _basePath;
-
-    public DeleteScriptStore(string basePath)
-    {
-        _basePath = basePath;
-    }
-
     public async Task WriteScriptAsync(string testId, string sql)
     {
         var path = GetPath(testId);
@@ -36,7 +29,7 @@ public sealed class DeleteScriptStore : IDeleteScriptStore
     private string GetPath(string testId)
     {
         var sanitized = SanitizeFileName(testId);
-        return Path.Combine(_basePath, sanitized + ".sql");
+        return Path.Combine(basePath, sanitized + ".sql");
     }
 
     internal static string SanitizeFileName(string testId)
