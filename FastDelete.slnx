@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FastDelete/FastDelete.csproj" />
+  <Project Path="FastDelete.Tests/FastDelete.Tests.csproj" />
+</Solution>

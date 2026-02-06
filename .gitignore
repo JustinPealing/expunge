@@ -1,0 +1,28 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+
+## IDE
+.vs/
+.idea/
+*.swp
+
+## NuGet
+*.nupkg
+packages/
+
+## Test results
+TestResults/
+
+## FastDelete generated scripts (uncomment if you don't want to track them)
+# .fastdelete/
+
+# Claude
+nul
+.claude/settings.local.json
