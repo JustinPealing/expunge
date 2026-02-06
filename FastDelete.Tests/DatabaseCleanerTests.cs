@@ -82,7 +82,7 @@ public class DatabaseCleanerTests
         await cleaner.AfterTestAsync(null!, "test-empty");
 
         await _scriptStore.Received(1).WriteScriptAsync("test-empty", Arg.Is<string>(s =>
-            s.Contains("no tables modified")));
+            s.Contains("FastDelete v1") && !s.Contains("DELETE FROM")));
     }
 
     // --- Execution mode ---

@@ -76,6 +76,25 @@ public class DeleteScriptStoreTests : IDisposable
         Assert.Equal("new", result);
     }
 
+    [Fact]
+    public async Task RoundTrip_SqlGenerator_write_read_produces_identical_content()
+    {
+        var store = new DeleteScriptStore(_tempDir);
+        var tables = new[]
+        {
+            new TableInfo("dbo", "OrderItems"),
+            new TableInfo("dbo", "Orders"),
+        };
+
+        var script = SqlGenerator.GenerateDeleteScript(tables, "MyClass.MyMethod");
+
+        await store.WriteScriptAsync("MyClass.MyMethod", script);
+        var result = await store.ReadScriptAsync("MyClass.MyMethod");
+
+        Assert.Equal(script, result);
+        Assert.True(File.Exists(Path.Combine(_tempDir, "MyClass.MyMethod.sql")));
+    }
+
     [Theory]
     [InlineData("Namespace.Class.Method", "Namespace.Class.Method")]
     [InlineData("Test<int>", "Test_int_")]
